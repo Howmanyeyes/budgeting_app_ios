@@ -1,0 +1,36 @@
+.settings-screen {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-screen label {
+  display: grid;
+  gap: 4px;
+}
+
+.settings-screen select {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: #0b1220;
+  color: #f9fafb;
+  padding: 8px;
+}
+
+.settings-btn {
+  border-radius: 8px;
+  border: 1px solid #0284c7;
+  background: #0369a1;
+  color: #f9fafb;
+  padding: 8px 12px;
+}
+
+.settings-note {
+  margin: 0;
+  color: #93c5fd;
+}
+
+.rate-list {
+  margin: 0;
+  padding-left: 18px;
+}
+

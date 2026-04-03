@@ -1,0 +1,100 @@
+.transactions-screen {
+  display: grid;
+  gap: 12px;
+}
+
+.tx-form {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.tx-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.tx-form input,
+.tx-form select {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: #0b1220;
+  color: #f9fafb;
+  padding: 8px;
+}
+
+.tx-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tab-btn {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: transparent;
+  color: #cbd5e1;
+  padding: 8px;
+  text-transform: capitalize;
+}
+
+.tab-btn.active {
+  color: #f9fafb;
+  background: rgba(2, 132, 199, 0.2);
+  border-color: #0284c7;
+}
+
+.tx-submit-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.save-btn {
+  border-radius: 8px;
+  border: 1px solid #0284c7;
+  background: #0369a1;
+  color: #f9fafb;
+  padding: 8px 12px;
+}
+
+.hint {
+  color: #93c5fd;
+  font-size: 13px;
+}
+
+.tx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.tx-item {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.tx-type {
+  text-transform: capitalize;
+  font-weight: 700;
+}
+
+.tx-time {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.tx-amount {
+  font-weight: 600;
+}
+

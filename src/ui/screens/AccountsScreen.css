@@ -1,0 +1,395 @@
+.accounts-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.accounts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.account-card {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.65);
+  overflow: hidden;
+}
+
+.account-main-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+  padding: 12px;
+}
+
+.account-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.account-meta {
+  margin: 3px 0 0;
+  color: #94a3b8;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22);
+}
+
+.account-icon-wrap svg {
+  display: block;
+}
+
+.account-meta-code {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.account-balance {
+  margin: 0;
+  font-weight: 700;
+}
+
+.badge {
+  margin-left: 6px;
+  border-radius: 999px;
+  padding: 2px 6px;
+  font-size: 11px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+}
+
+.account-actions {
+  padding: 0 12px 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.account-goal-progress {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px;
+  margin: 8px 0 0;
+}
+
+.account-goal-progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #cbd5e1;
+  letter-spacing: -0.01em;
+}
+
+.account-goal-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.account-goal-progress-bar {
+  height: 100%;
+  min-width: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+  box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.35) inset;
+  transition: width 160ms ease;
+}
+
+.account-form-sheet {
+  position: relative;
+  width: min(100%, 420px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.85);
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  animation: account-sheet-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.account-form-sheet label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.account-form-sheet input,
+.account-form-sheet select {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: #0b1220;
+  color: #f9fafb;
+  padding: 8px;
+}
+
+.account-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(2, 6, 23, 0.76);
+  display: grid;
+  align-items: end;
+  padding: 12px;
+  animation: account-overlay-in 180ms ease-out;
+}
+
+.account-form-overlay.is-closing {
+  animation: account-overlay-out 160ms ease-in forwards;
+}
+
+.account-form-sheet.is-closing {
+  animation: account-sheet-out 160ms ease-in forwards;
+}
+
+.account-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.account-form-header h2 {
+  margin: 0;
+}
+
+.picker-toggle-btn {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 8px;
+  padding: 8px;
+  color: #f9fafb;
+  background: #0b1220;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker-chevron {
+  font-size: 18px;
+  transition: transform 140ms ease;
+}
+
+.picker-chevron.open {
+  transform: rotate(180deg);
+}
+
+.picker-options-grid {
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+.picker-option-btn {
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #f9fafb;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: capitalize;
+}
+
+.picker-option-btn.selected {
+  border-color: #38bdf8;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.45);
+}
+
+.preview-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+
+.currency-toggle-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 13px;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.currency-toggle-name {
+  color: #94a3b8;
+  font-weight: 400;
+  flex: 1 1 100%;
+}
+
+.currency-picker-panel {
+  display: grid;
+  gap: 8px;
+}
+
+.currency-search {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: #0b1220;
+  color: #f9fafb;
+  padding: 8px;
+  font-size: 14px;
+}
+
+.picker-options-grid.currency-list {
+  max-height: 200px;
+}
+
+.picker-option-btn.currency-row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.currency-row-symbol {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.currency-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.currency-row-code {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.currency-row-name {
+  font-size: 12px;
+  color: #94a3b8;
+  text-transform: none;
+}
+
+@keyframes account-overlay-in {
+  from {
+    background: rgba(2, 6, 23, 0);
+  }
+  to {
+    background: rgba(2, 6, 23, 0.76);
+  }
+}
+
+@keyframes account-overlay-out {
+  from {
+    background: rgba(2, 6, 23, 0.76);
+  }
+  to {
+    background: rgba(2, 6, 23, 0);
+  }
+}
+
+@keyframes account-sheet-in {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes account-sheet-out {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+.sheet-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn {
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  padding: 8px 10px;
+  color: #f9fafb;
+  background: #1e293b;
+}
+
+.primary-btn {
+  background: #0369a1;
+  border-color: #0284c7;
+}
+
+.ghost-btn {
+  background: transparent;
+}
+
+.account-delete-btn {
+  margin-top: 4px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  padding: 10px;
+  color: #fecaca;
+  background: rgba(127, 29, 29, 0.35);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.hint-text {
+  color: #93c5fd;
+  margin: 0;
+}
+
+.error-text {
+  color: #fca5a5;
+  margin: 0;
+}
+
